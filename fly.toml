@@ -1,0 +1,35 @@
+app = 'passkey'
+primary_region = 'sin'
+
+[build]
+  image = "ghcr.io/pocket-id/pocket-id:v1"
+
+[env]
+  APP_URL = "https://id.sumarsono.com"
+  TRUST_PROXY = "false"
+  PUID = "1000"
+  PGID = "1000"
+  DB_PROVIDER = "sqlite"
+
+[http_service]
+  internal_port = 1411
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "30s"
+  method = "GET"
+  timeout = "5s"
+  path = "/healthz"
+
+[[mounts]]
+  source = "passkey_vol"
+  destination = "/app/data"
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
